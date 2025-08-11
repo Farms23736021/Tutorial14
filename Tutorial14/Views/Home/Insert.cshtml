@@ -1,0 +1,45 @@
+﻿@{
+    ViewBag.Title = "Insert";
+}
+
+<h2>Insert a new member</h2>
+<hr />
+
+@using (Html.BeginForm("DoInsert", "Home", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label for="MemberName">Full Name</label>
+        <div>
+            <input type="text" id="MemberName" name="Name" class="form-control" required />
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-md-2" for="ClubName">Club Name</label>
+        <div>
+            @Html.DropDownList("ClubName", new SelectList(new List<string> { "Blue Sky", "Rotary", "Red Hat", "Spicy" }), "Select a Club", new { @class = "form-control", @required = "required" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Age">Age</label>
+        <div>
+            <input type="number" id="Age" name="Age" class="form-control" required min="18" />
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="Fee">Fee</label>
+        <div>
+            <input type="number" step="0.01" id="Fee" name="Fee" class="form-control" required />
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div>
+            <input type="submit" value="Add" class="btn btn-success" />
+        </div>
+    </div>
+}
